@@ -110,10 +110,11 @@ export default function Page() {
       $('winName').textContent = (winner.display || '').split(' ')[0];
       $('winPrize').textContent = t.prize;
       // Enregistrement du gagnant (non bloquant pour le live)
+      const mois = ($('moisInput').value || '').trim() || moisCourant();
       fetch('/api/winner', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: t.type, recordId: winner.id }),
+        body: JSON.stringify({ type: t.type, recordId: winner.id, mois }),
       }).catch(() => {});
       const btn = $('winBtn');
       if (i < CONFIG.tirages.length - 1) {
